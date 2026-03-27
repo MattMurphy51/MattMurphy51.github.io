@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  text-align: center;
+  color: #333;
+  margin: 0;
+}
+.container {
+  padding: 20px;
+}
+.card {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 600px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6b81;
+  color: white;
+  cursor: pointer;
+  margin: 5px;
+}
+img {
+  width: 200px;
+  border-radius: 15px;
+  margin: 10px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+img:hover {
+  transform: scale(1.05);
+}
+#duck {
+  font-size: 60px;
+}
+/* Lightbox styles */
+#lightbox {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+#lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD LOCK -->
+<script>
+let password = "wheezycoughsallday";
+let userInput = prompt("Enter our special password ❤️");
+
+if (userInput !== password) {
+  document.body.innerHTML = `
+    <div style="text-align:center;margin-top:100px;font-family:sans-serif;">
+      <h1>Wrong password 💔</h1>
+      <p>Try again... you know this ❤️</p>
+    </div>
+  `;
+}
+</script>
+
+<div class="container">
+  <h1>Hi My Love ❤️</h1>
+
+  <!-- LOVE LETTER -->
+  <div class="card">
+    <h2>My Letter to You</h2>
+    <p id="letter"> dear Niamh,
+
+I don’t even know where to start, because every time I think about you, my mind just fills up with all the little moments that make you… you.
+
+I still remember that day in the changing rooms at the hockey game, when you looked at me and said, “you have really nice eyes.” It was such a simple thing, but the way you said it—so soft and genuine—stuck with me. It’s one of those moments I replay in my head without even realising.
+
+And then there’s us lying on that beanbag at camp. Nothing big or dramatic, just being there together. But somehow, it felt like everything. Like the world slowed down just enough for me to realise how lucky I was to be beside you.
+
+You have this way about you that I don’t think you even fully realise. You’re funny, in that effortless, goofy way that makes me laugh at the smallest things—especially your facial expressions. I swear, sometimes I laugh before you even say anything because I can already tell what’s coming. And I love that. I love how easy it is to be happy around you.
+
+But more than that, I love how kind and selfless you are. The way you care about everyone, the way you still see the world as full of life and colour even after everything you’ve been through… it’s honestly one of the most beautiful things about you. You make people feel safe—me included. Being with you just feels right.
+
+You always say you love me to the moon and back, and I say I love you to the Milky Way and back—but truthfully, I don’t think there’s a distance big enough to measure how much I care about you.
+
+I hope you know that I see you. Not just the happy, goofy parts—but all of you. And every part of you matters to me.
+
+I can’t wait for more moments with you. More laughs, more quiet times, more memories that we’ll look back on and smile about. Just… more of you.
+
+I love you more than I probably say out loud.
+
+</p>
+  </div>
+
+  <!-- NOTES -->
+  <div class="card">
+    <h2>Little Notes 💌</h2>
+    <button onclick="showNote()">Open a Note</button>
+    <p id="note"></p>
+  </div>
+
+  <!-- SONG LIST -->
+  <div class="card">
+    <h2>Songs I Thought of You 🎶</h2>
+    <ul style="list-style:none; padding:0;">
+      <li><a href="#" target="_blank">teenage dirtbag</a></li>
+      <li><a href="#" target="_blank">hey there delilah</a></li>
+      <li><a href="#" target="_blank">young and dumb</a></li>
+      <li><a href="#" target="_blank">drain you</a></li>
+      <li><a href="#" target="_blank">touch</a></li>
+      <li><a href="#" target="_blank"></a></li>
+
+    </ul>
+  </div>
+
+  <!-- DUCK -->
+  <div class="card">
+    <h2>Take Care of Your Duck 🦆</h2>
+    <div id="duck">🦆</div>
+    <p id="duckStatus">Your duck is happy 😊</p>
+    <button onclick="feedDuck()">Feed</button>
+    <button onclick="petDuck()">Pet</button>
+    <button onclick="letDuckSleep()">Sleep 😴</button>
+  </div>
+
+</div>
+
+<script>
+// NOTES
+const notes = [
+  "You're amazing 💖",
+  "don't forget to eat my love x",
+  "don't forget your inhaler",
+  "I love your smile 😊",
+  "You make everything better 🌍",
+  "Thinking of you always ❤️"
+];
+
+function showNote() {
+  const random = notes[Math.floor(Math.random() * notes.length)];
+  document.getElementById("note").innerText = random;
+}
+
+// DUCK SYSTEM
+let duck = {
+  hunger: 50,
+  happiness: 80,
+  energy: 60
+};
+
+function updateDuck() {
+  let status = "";
+
+  if (duck.hunger > 70) {
+    status = "🦆 I'm full and happy 😊";
+  } else if (duck.hunger > 30) {
+    status = "🦆 I'm getting hungry 🥺";
+  } else {
+    status = "🦆 I'm starving... please feed me 😢";
+  }
+
+  if (duck.happiness < 30) {
+    status += " Remember: you're doing your best 💛";
+  }
+
+  document.getElementById("duckStatus").innerText = status;
+}
+
+function feedDuck() {
+  duck.hunger += 20;
+  duck.happiness += 5;
+  updateDuck();
+}
+
+function petDuck() {
+  duck.happiness += 15;
+  updateDuck();
+}
+
+function letDuckSleep() {
+  duck.energy += 20;
+  duck.happiness += 5;
+  updateDuck();
+}
+
+setInterval(() => {
+  duck.hunger -= 5;
+  duck.happiness -= 3;
+  duck.energy -= 2;
+
+  if (duck.hunger < 0) duck.hunger = 0;
+  if (duck.happiness < 0) duck.happiness = 0;
+  if (duck.energy < 0) duck.energy = 0;
+
+  updateDuck();
+}, 5000);
+
+// LIGHTBOX FUNCTIONS
+function openLightbox(img) {
+  document.getElementById('lightbox-img').src = img.src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
